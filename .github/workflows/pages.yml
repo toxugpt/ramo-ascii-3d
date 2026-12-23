@@ -20,7 +20,7 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           touch _site/.nojekyll
-          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert 'requestAnimationFrame' in s and 'pointerdown' in s and '<video' not in s"
+          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert 'putImageData' in s and 'requestAnimationFrame' in s and 'pointerdown' in s and '<video' not in s"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
