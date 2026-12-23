@@ -13,26 +13,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install rendering dependencies
-        run: |
-          python -m pip install numpy pillow
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Render original animation and assemble website
+      - name: Validate and prepare static interactive website
         run: |
           mkdir -p _site
-          python ramo_ascii.py --preview _site/preview.png
-          python ramo_ascii.py --gif /tmp/ramo.gif --frames 120
-          ffmpeg -y -i /tmp/ramo.gif -vf "fps=25,format=yuv420p" -c:v libx264 -crf 20 -movflags +faststart -an _site/ramo.mp4
-          cp index.html ramo_ascii.py _site/
+          cp index.html _site/
           touch _site/.nojekyll
-          test -s _site/ramo.mp4
+          python -c "from pathlib import Path; s=Path('index.html').read_text(); assert 'requestAnimationFrame' in s and 'pointerdown' in s and '<video' not in s"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,19 +1,15 @@
-# Flores que nunca se marchitan
+# Dalias eternas
 
-Arte generativo ASCII en 3D: un ramo de rosas y lirios que gira 360° con una mariposa animada. La web reproduce el vídeo generado con Python; no necesita servidor.
+Escultura ASCII 3D interactiva en tiempo real, sin vídeo, imágenes ni dependencias externas. Siete dalias procedurales, envoltorio, lazo y mariposa animada. Canvas 2D con proyección tridimensional y z-buffer.
 
-## Publicación
-En Settings → Pages → Build and deployment → Source, selecciona **GitHub Actions**. En Actions, ejecuta el workflow **Build and deploy ASCII bouquet** si no se ha ejecutado correctamente. El workflow renderiza 120 fotogramas, genera un MP4 optimizado y publica la web.
+- Arrastrar: rotar el ramo.
+- Pellizcar o rueda: zoom; también botones +/−.
+- Tocar flores: expansión animada de pétalos.
+- Tocar la mariposa: cambia su vuelo.
+- Pausar giro y restablecer vista.
+- Teclado: flechas, +/− y espacio.
 
-URL prevista: https://toxugpt.github.io/ramo-ascii-3d/
+Abrir index.html directamente o ejecutar `python -m http.server 8000`. La versión Python original se conserva en ramo_ascii.py como archivo histórico (render anterior de rosas y lirios); la web nueva utiliza JavaScript para interacción en vivo.
 
-## Generar localmente
-```bash
-pip install numpy pillow
-python ramo_ascii.py --preview preview.png
-python ramo_ascii.py --gif ramo_ascii.gif --frames 120
-ffmpeg -i ramo_ascii.gif -vf "fps=25,format=yuv420p" -c:v libx264 -crf 20 -movflags +faststart -an ramo.mp4
-python -m http.server 8000
-```
-
-Abre http://localhost:8000. Para ver ASCII animado directamente en terminal: `python ramo_ascii.py --terminal`.
+GitHub Pages: Settings → Pages → Source → GitHub Actions. El workflow publica index.html directamente.
+https://toxugpt.github.io/ramo-ascii-3d/
