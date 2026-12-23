@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d16">
+<meta name="description" content="Un ramo tridimensional dibujado con código, con flores que nunca se marchitan.">
+<title>Flores que nunca se marchitan</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0d16;--muted:#a19aaf;--pink:#f5bdcf;--line:#ffffff24}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--bg);color:#f6edf2;font:14px ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}main{width:min(100%,780px);text-align:center}header{margin-bottom:20px}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.24em;text-transform:uppercase}h1{font-size:clamp(22px,5vw,39px);line-height:1.15;font-weight:400;letter-spacing:-.05em;margin:12px 0;color:var(--pink)}header p{font-size:12px;color:var(--muted);line-height:1.6}figure{margin:0;position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}video{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain}figcaption{padding:13px;border-top:1px solid var(--line);display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:10px;letter-spacing:.12em;color:var(--muted)}.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0;flex-wrap:wrap}button,select{font:inherit;background:transparent;color:inherit;border:1px solid var(--line);padding:10px 13px;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:var(--pink)}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}footer{color:var(--muted);font-size:11px;line-height:1.6}a{color:var(--pink);text-underline-offset:3px}#state{min-height:1.5em;color:var(--muted);font-size:11px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Arte generativo / ASCII / 3D</div><h1>Flores que nunca se marchitan.</h1><p>Un ramo hecho de código. Una mariposa que nunca deja de volar.</p></header>
+<figure><video id="bouquet" muted loop playsinline preload="metadata" poster="preview.png" aria-label="Ramo ASCII tridimensional con una mariposa azul orbitando las flores"><source src="ramo.mp4" type="video/mp4">Tu navegador no admite este vídeo.</video><figcaption><span>ROSE</span><span>LILY</span><span>PAPER</span><span>MORPHO</span></figcaption></figure>
+<div class="controls"><button id="toggle" type="button">Reproducir</button><button id="restart" type="button">Reiniciar</button><label for="speed">Velocidad</label><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+<div id="state" aria-live="polite"></div><footer>Geometría procedural y renderizado ASCII en Python.<br><a href="ramo_ascii.py" download>Ver código fuente</a></footer>
+</main><script>
+const v=document.querySelector('#bouquet'),b=document.querySelector('#toggle'),s=document.querySelector('#state');
+async function play(){try{await v.play();s.textContent='';}catch{ s.textContent='Pulsa Reproducir para iniciar la animación.'; }}
+b.addEventListener('click',()=>v.paused?play():v.pause());v.addEventListener('play',()=>b.textContent='Pausar');v.addEventListener('pause',()=>b.textContent='Reproducir');document.querySelector('#restart').addEventListener('click',()=>{v.currentTime=0;play();});document.querySelector('#speed').addEventListener('change',e=>v.playbackRate=Number(e.target.value));if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+</script></body></html>
